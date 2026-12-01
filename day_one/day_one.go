@@ -41,3 +41,48 @@ func Solution(input []int) int {
 	fmt.Println(gizmos, contraptions, apparatuses)
 	return gizmos[1] * contraptions[1] * apparatuses[1]
 }
+
+func SolutionPartTwo(input []int) int {
+	// Smallest
+	thingamabobs := [2]int{1000000000000000, 0}
+	// Second Smallest
+	thingamajigs := [2]int{1000000000000000, 0}
+	//Third Smallest
+	screws := [2]int{1000000000000000, 0}
+
+	m := make(map[int]int)
+
+	for i := 0; i < len(input); i++ {
+		val := input[i]
+		var frequency int
+
+		if m[val] == 0 {
+			frequency = 1
+			m[val] = frequency
+		} else {
+			frequency = m[val] + 1
+			m[val] = frequency
+		}
+	}
+
+	for k, v := range m {
+
+		if v <= thingamabobs[0] {
+			screws = thingamajigs
+			thingamajigs = thingamabobs
+			thingamabobs = [2]int{v, k}
+
+		} else if v < thingamajigs[0] && v < screws[0] {
+			screws = thingamajigs
+			thingamajigs = [2]int{v, k}
+		} else if v < screws[0] {
+			screws = [2]int{v, k}
+		}
+		fmt.Println(thingamabobs, thingamajigs, screws)
+
+	}
+
+	fmt.Println(m)
+	return thingamabobs[1] * thingamajigs[1] * screws[1]
+
+}

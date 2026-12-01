@@ -13,7 +13,12 @@ func main() {
 }
 
 func dayOne() {
-	fmt.Println("This is the day one solution for the Aoc")
+	fmt.Println("Part I")
 	res := dayone.Solution(dayone.GetInput())
 	fmt.Println(res)
+
+	fmt.Println("Part II")
+	res = dayone.SolutionPartTwo(dayone.GetInput())
+	fmt.Println(res)
+
 }
