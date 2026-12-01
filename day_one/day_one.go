@@ -1,0 +1,5 @@
+package dayone
+
+func solution() {
+
+}
