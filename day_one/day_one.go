@@ -78,11 +78,8 @@ func SolutionPartTwo(input []int) int {
 		} else if v < screws[0] {
 			screws = [2]int{v, k}
 		}
-		fmt.Println(thingamabobs, thingamajigs, screws)
-
 	}
 
-	fmt.Println(m)
 	return thingamabobs[1] * thingamajigs[1] * screws[1]
 
 }
