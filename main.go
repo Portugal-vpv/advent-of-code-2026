@@ -29,4 +29,8 @@ func dayTwo() {
 	fmt.Println("Part I")
 	res := daytwo.Solution()
 	fmt.Println(res)
+
+	fmt.Println("Part II")
+	res = daytwo.SolutionPartWto()
+	fmt.Println(res)
 }
